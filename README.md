@@ -1,4 +1,5 @@
 Fashion-MNIST Image Classifier: A CNN Approach 👕👖👟
+
 Welcome to the Fashion-MNIST Image Classifier project! This repository contains a Convolutional Neural Network (CNN) model designed to automatically recognize and categorize images of clothing. Built with PyTorch, this project demonstrates a complete machine learning workflow, from data preparation to model evaluation.
 
 📦 The Fashion-MNIST Dataset
