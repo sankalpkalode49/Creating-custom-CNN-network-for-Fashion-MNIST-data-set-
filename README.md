@@ -1,55 +1,44 @@
-Fashion-MNIST Image Classifier: A CNN Approach 👕👖👟
+# Fashion-MNIST Image Classifier: A CNN Approach 👕👖👟
 
-Welcome to the Fashion-MNIST Image Classifier project! This repository contains a Convolutional Neural Network (CNN) model designed to automatically recognize and categorize images of clothing. Built with PyTorch, this project demonstrates a complete machine learning workflow, from data preparation to model evaluation.
+This project trains a Convolutional Neural Network (CNN) in PyTorch to recognise clothing items in images. It covers the whole workflow, from loading and augmenting the data to training, model selection and a final test evaluation.
 
-📦 The Fashion-MNIST Dataset
-The core of this project is the Fashion-MNIST dataset. It's a fantastic, modern alternative to the classic MNIST dataset, featuring 70,000 grayscale images of fashion items. Each image is a compact 28x28 pixels.
+## 📦 The Fashion-MNIST dataset
 
-The dataset is divided as follows:
+[Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) is a modern alternative to the classic MNIST digits. It has 70,000 grayscale images of fashion items, 28×28 pixels each.
 
-Training Set: 60,000 images used to train the model.
+| Split | Images | Used for |
+|---|---|---|
+| Training | 60,000 | Training the model, with random horizontal flips as augmentation |
+| Development | 6,000 | Choosing the best epoch and watching for overfitting |
+| Test | 4,000 | A final, unbiased evaluation |
 
-Development Set: 6,000 images used for hyperparameter tuning and monitoring performance during training.
+The development and test sets are a random split of the official 10,000-image test set. They aren't augmented, so the evaluation reflects real images. A fixed random seed keeps the split and the results reproducible.
 
-Test Set: 4,000 images reserved for a final, unbiased evaluation of the model's performance.
+The 10 classes are: T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag and Ankle boot.
 
-The 10 distinct categories the model learns to identify are:
+## 🧠 Model architecture
 
-T-shirt/top
+**Feature extraction**
 
-Trouser
+- **Block 1:** Conv2d (16 filters, 3×3, padding 1) → max-pool 2×2 → batch norm → Leaky ReLU. Output 16×14×14.
+- **Block 2:** Conv2d (32 filters, 3×3) → max-pool 2×2 → batch norm → Leaky ReLU. Output 32×6×6.
 
-Pullover
+**Classifier**
 
-Dress
+Flatten (1152) → Linear 64 → Leaky ReLU → Dropout 0.5 → Linear 32 → Leaky ReLU → Dropout 0.5 → Linear 10.
 
-Coat
+## ⚙️ Training and evaluation
 
-Sandal
+- Adam optimiser, learning rate 0.001, cross-entropy loss, batch size 32, 100 epochs.
+- After every epoch the model is scored on the development set. The weights from the best epoch are kept, so the final model isn't simply the last, possibly overfitted, one.
+- The best model is then scored once on the test set.
+- The notebook plots loss and accuracy for the training and development sets, with the test result marked at the chosen epoch.
 
-Shirt
+## 🚀 Getting started
 
-Sneaker
+```bash
+pip install -r requirements.txt
+jupyter notebook Fashion_MNIST.ipynb
+```
 
-Bag
-
-Ankle boot
-
-🧠 The CNN Model Architecture
-Our model is a custom-built CNN designed to extract meaningful features from the images. It consists of two main sections: feature extraction layers and a classifier head.
-
-Feature Extraction Layers
-Convolutional Block 1: A Conv2d layer with 16 filters, a 3x3 kernel, and padding. The output is passed through a max-pooling layer to downsample the feature maps, followed by Leaky ReLU activation and batch normalization to stabilize training.
-
-Convolutional Block 2: Another Conv2d layer with 32 filters and a 3x3 kernel. This block also uses max-pooling, Leaky ReLU, and batch normalization to learn more complex patterns.
-
-The Classifier
-The final feature maps are flattened into a single vector and fed into a series of fully connected (linear) layers. We've included two dropout layers with a 50% probability to prevent the model from overfitting and ensure it generalizes well to new data.
-
-⚙️ Training and Performance
-The model is trained for 100 epochs using the Adam optimizer with a learning rate of 0.001. We use Cross-Entropy Loss, a standard choice for multi-class classification problems.
-
-After training, the model's final performance is evaluated on the unseen test set, providing a clear measure of its generalization ability. The training process and results are visualized in the notebook, showing how loss and accuracy evolve over time for both the training and development sets. The final performance on the test set is highlighted on the accuracy plot.
-
-🚀 Getting Started
-To run this project, simply open the Fashion_MNIST.ipynb notebook and follow the steps. Make sure you have the necessary libraries installed, including torch, torchvision, and matplotlib.
+Run the cells in order. The dataset downloads itself to `./data` on the first run. A GPU is used if one is available; training on a CPU works but is much slower.
